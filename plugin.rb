@@ -2,16 +2,15 @@
 
 # name: discourse-carptalk-following
 # about: Personalised topic feed from followed users
-# version: 1.0.0
+# version: 1.0.1
 # authors: CarpTalk
 
 after_initialize do
-
-  add_filter_custom_filter("following") do |scope, value, guardian|
+  add_filter_custom_filter("my-feed") do |scope, values, guardian|
 
     user = guardian.user
 
-    if value != "me" ||
+    if !Array(values).include?("yes") ||
        user.nil? ||
        !SiteSetting.discourse_follow_enabled ||
        !user.respond_to?(:following)
@@ -24,5 +23,4 @@ after_initialize do
     scope.where(user_id: followed_users)
 
   end
-
 end
